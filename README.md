@@ -16,15 +16,20 @@ Each program is written with simplicity and readability in mind, making this rep
 
 ---
 
-## Repository Structure
 
+The three backticks tell GitHub to preserve the spacing and line breaks. This is also the common approach recommended for displaying directory trees in GitHub READMEs. :contentReference[oaicite:1]{index=1}
+
+### Even better for your repository
+
+Since this is your **Bioinformatics Algorithms in Python** repository, I'd recommend organizing it like this:
+
+```text
 Bioinformatics-Algorithms-Python/
 │
 ├── Pattern Matching/
 │   ├── Pattern Count
 │   ├── Frequency Map
 │   ├── Frequent Words
-│   ├── Pattern Matching
 │   ├── Approximate Pattern Matching
 │   └── Reverse Complement
 │
@@ -42,17 +47,15 @@ Bioinformatics-Algorithms-Python/
 │   ├── Profile Most Probable k-mer
 │   └── Greedy Motif Search
 │
-├── Motif Finding with Pseudocounts/
+├── Pseudocounts/
 │   ├── Count with Pseudocounts
 │   ├── Profile with Pseudocounts
-│   ├── Greedy Motif Search with Pseudocounts
-│   └── Profile-Based Motif Search
+│   └── Greedy Motif Search with Pseudocounts
 │
 ├── Randomized Algorithms/
 │   ├── Randomized Motif Search
-│   └── Profile Generated String
-│
-├── Gibbs Sampling/
+│   ├── Profile Generated String
+│   ├── Gibbs Sampling
 │   └── Gibbs Sampler
 │
 └── README.md
