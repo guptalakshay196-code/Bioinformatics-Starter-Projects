@@ -1,51 +1,48 @@
 """
-Program: Faster Symbol Array Using Sliding Window Technique
+Program: Faster Symbol Array
 
-Description:
-This program efficiently calculates the Symbol Array of a circular DNA genome.
-Instead of counting the occurrences of a nucleotide in every window from
-scratch, it updates the previous count by removing the nucleotide that leaves
-the window and adding the nucleotide that enters the window.
+Calculates symbol frequencies in circular sequence
+windows using an optimized sliding window technique.
 
-The genome is extended by adding the first half of the sequence to the end
-to handle the circular nature of DNA sequences.
-
-Algorithm:
-- Sliding Window Algorithm
-- Incremental Frequency Update
-Applications:
-- Genome sequence analysis
-- Nucleotide distribution analysis
-- Origin of replication (oriC) prediction in bacterial genomes
-Optimization:
-This approach improves the original SymbolArray algorithm by reducing the
-time complexity from O(n²) to O(n).
-Time Complexity:
-O(n), where n is the length of the genome.
-Space Complexity:
-O(n), for storing the symbol array.
-
+Time Complexity: O(n)
 Author: Lakshay Gupta
-Language: Python
 """
 
+
 def PatternCount(Pattern, Text):
+    """Count matches, including overlaps."""
     count = 0
     for i in range(len(Text) - len(Pattern) + 1):
-        if Text[i:i + len(Pattern)] == Pattern:
+        if Text.startswith(Pattern, i):
             count += 1
     return count
-def FasterSymbolArray(Genome, symbol):
-    array = {}
-    n = len(Genome)
-    ExtendedGenome = Genome + Genome[0:n//2]
 
-    array[0] = PatternCount(symbol, Genome[0:n//2])
+
+def FasterSymbolArray(Genome, symbol):
+    """Return the count at each starting position."""
+    if len(symbol) != 1:
+        raise ValueError("Enter exactly one symbol.")
+    if not Genome:
+        return {}
+
+    n = len(Genome)
+    width = n // 2
+    extended = Genome + Genome[:width]
+    array = {0: PatternCount(symbol, Genome[:width])}
 
     for i in range(1, n):
-        array[i] = array[i-1]
+        array[i] = array[i - 1]
 
-        if ExtendedGenome[i-1] == symbol:
-            array[i] = array[i]-1
-        if ExtendedGenome[i+(n//2)-1] == symbol:
-            array[i] 
+        # Remove the outgoing symbol.
+        if extended[i - 1] == symbol:
+            array[i] -= 1
+
+        # Count the incoming symbol.
+        if extended[i + width - 1] == symbol:
+            array[i] += 1
+
+    return array
+
+
+if __name__ == "__main__":
+    print(FasterSymbolArray("ATTA", "A"))
